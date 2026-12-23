@@ -1,10 +1,11 @@
 ---
+import { withBase, withoutBase } from '../utils/base';
 import { Menu, X } from 'lucide-static';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav } from '../data/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = withoutBase(Astro.url.pathname);
 const isHome = path === '/';
 const isActive = (item: (typeof nav)[number]) =>
   item.page ? path === item.page : isHome && item.section === 'home';
@@ -21,9 +22,9 @@ const isActive = (item: (typeof nav)[number]) =>
           aria-current={item.page && path === item.page ? 'page' : undefined}
         >{item.label}</a>
       ))}
-      <a href="/#contact" class="btn nav__cta-mobile">Enquire Now</a>
+      <a href={withBase('/#contact')} class="btn nav__cta-mobile">Enquire Now</a>
     </nav>
-    <a href="/#contact" class="btn header__cta">Enquire Now</a>
+    <a href={withBase('/#contact')} class="btn header__cta">Enquire Now</a>
     <button class="header__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
       <Icon svg={Menu} size={26} class="toggle-open" />
       <Icon svg={X} size={26} class="toggle-close" />

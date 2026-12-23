@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import { ArrowRight, Sprout, House, UsersRound, Star, Heart, Users, Earth, Search } from 'lucide-static';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -34,7 +35,7 @@ const beliefs = [
     <PageHero
       title="About Laughing Lama"
       subtitle="Hospitality Expertise. Professional Management.<br />Personalised Experiences."
-      image="/images/about-hero-punakha-dzong.jpg"
+      image={withBase('/images/about-hero-punakha-dzong.jpg')}
       position="center"
     >
       <a href="#story" class="btn btn--outline">Know More <Fragment set:html={ArrowRight} /></a>
@@ -46,7 +47,7 @@ const beliefs = [
         <div class="framed story__media">
           <img
             class="story__img"
-            src="/images/about-team.jpg"
+            src={withBase('/images/about-team.jpg')}
             alt="Smiling hotel staff member in a traditional kira serving tea"
             loading="lazy"
           />
@@ -100,10 +101,10 @@ const beliefs = [
 
     <!-- BANNER -->
     <section class="banner">
-      <img class="banner__bg" src="/images/about-banner-tigers-nest.jpg" alt="" loading="lazy" />
+      <img class="banner__bg" src={withBase('/images/about-banner-tigers-nest.jpg')} alt="" loading="lazy" />
       <div class="banner__content">
         <h2>Making every stay<br />a treasured experience.</h2>
-        <a href="/#hotels" class="btn">Our Hotels <Fragment set:html={ArrowRight} /></a>
+        <a href={withBase('/#hotels')} class="btn">Our Hotels <Fragment set:html={ArrowRight} /></a>
       </div>
     </section>
 
@@ -112,7 +113,7 @@ const beliefs = [
       <div class="container talk__inner">
         <span class="talk__knot" aria-hidden="true" set:html={knot} />
         <p class="talk__text">Have a hotel or hospitality project you’d like to discuss?</p>
-        <a href="/#contact" class="btn talk__btn">Let’s Talk <Fragment set:html={ArrowRight} /></a>
+        <a href={withBase('/#contact')} class="btn talk__btn">Let’s Talk <Fragment set:html={ArrowRight} /></a>
       </div>
     </section>
   </main>

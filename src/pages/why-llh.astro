@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/base';
 import {
   ArrowRight,
   UsersRound,
@@ -48,11 +49,11 @@ const ownerPoints = [
     <PageHero
       title="Why Laughing Lama?"
       subtitle="True Hospitality. Our Experience. Our Distinct Goal."
-      image="/images/why-hero-dzong.jpg"
+      image={withBase('/images/why-hero-dzong.jpg')}
       position="center 40%"
     >
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/about">About</a>
+        <a href={withBase('/about')}>About</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Why LLH</span>
       </nav>
@@ -64,7 +65,7 @@ const ownerPoints = [
         <div class="framed ownership__media">
           <img
             class="ownership__img"
-            src="/images/why-dewaling-exterior.jpg"
+            src={withBase('/images/why-dewaling-exterior.jpg')}
             alt="Hotel Dewaling, the first hotel managed by Laughing Lama"
             loading="lazy"
           />
@@ -130,7 +131,7 @@ const ownerPoints = [
           Have a Property That Needs a Fresh Direction?<br />
           <span>Tell us about it.</span>
         </p>
-        <a href="/#contact" class="btn property__btn">Enquire Your Property <Fragment set:html={ArrowRight} /></a>
+        <a href={withBase('/#contact')} class="btn property__btn">Enquire Your Property <Fragment set:html={ArrowRight} /></a>
         <p class="property__script script">Quietly<br />Exceptional</p>
       </div>
     </section>
