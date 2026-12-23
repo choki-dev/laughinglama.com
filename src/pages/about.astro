@@ -1,0 +1,370 @@
+---
+import { ArrowRight, Sprout, House, UsersRound, Star, Heart, Users, Earth, Search } from 'lucide-static';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+
+const journey = [
+  { icon: Sprout, title: 'Vision &amp; Hospitality Excellence', text: 'in Bhutan’s Heart' },
+  { icon: House, title: 'International Experience', text: 'in Hotel Management<br />&amp; Business Operations' },
+  { icon: UsersRound, title: 'Laughing Lama', text: 'A Bhutanese<br />Hospitality Company' },
+  { icon: Star, title: 'Hotel Diversity', text: 'From Budget<br />to Luxury' },
+  { icon: Heart, title: 'The Future', text: 'Authentic,<br />from Bhutan' },
+];
+
+// Endless-knot emblem (same motif as the quote card on the home page).
+const knot = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="15" y="15" width="18" height="18" rx="4" transform="rotate(45 24 24)"/><circle cx="24" cy="12" r="6"/><circle cx="24" cy="36" r="6"/><circle cx="12" cy="24" r="6"/><circle cx="36" cy="24" r="6"/><circle cx="24" cy="24" r="4"/></svg>`;
+
+const beliefs = [
+  { icon: Users, title: 'People', text: 'Our greatest asset, together we grow stronger.' },
+  { icon: knot, title: 'Inclusivity', text: 'Our hospitality welcomes all, from near to far.' },
+  { icon: Earth, title: 'Care for the Earth', text: 'Every stay with us helps a greener Bhutan.' },
+  { icon: Search, title: 'Openness', text: 'Transparent, honest and committed to excellence in all that we do.' },
+];
+---
+<Base
+  title="About Us | Laughing Lama Hotels & Consultancy Services"
+  description="Laughing Lama is a Bhutanese hospitality company focused on hotel management, consultancy and creating memorable guest experiences."
+>
+  <Header />
+
+  <main>
+    <PageHero
+      title="About Laughing Lama"
+      subtitle="Hospitality Expertise. Professional Management.<br />Personalised Experiences."
+      image="/images/about-hero-punakha-dzong.jpg"
+      position="center"
+    >
+      <a href="#story" class="btn btn--outline">Know More <Fragment set:html={ArrowRight} /></a>
+    </PageHero>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="container story__grid">
+        <div class="framed story__media">
+          <img
+            class="story__img"
+            src="/images/about-team.jpg"
+            alt="Smiling hotel staff member in a traditional kira serving tea"
+            loading="lazy"
+          />
+        </div>
+        <div class="story__text">
+          <h2>It Started With a Simple Belief.</h2>
+          <p class="story__lead">
+            “We are a Bhutanese Hospitality company built 100% upon the values of Bhutanese hospitality. Our focus is
+            on hotel management, consultancy, and creating memorable guest experiences.”
+          </p>
+          <p>
+            We work with hotel owners, investors and hospitality businesses across Bhutan, bringing specialised
+            solutions, innovation and a passion for service — while celebrating Bhutan’s unique culture.
+          </p>
+          <a href="#journey" class="btn">Our Story <Fragment set:html={ArrowRight} /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="journey" id="journey">
+      <div class="container">
+        <h2>Our Journey</h2>
+        <ol class="journey__steps">
+          {journey.map((j) => (
+            <li class="journey__step">
+              <span class="journey__icon"><Icon svg={j.icon} size={30} /></span>
+              <h3 set:html={j.title} />
+              <p set:html={j.text} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- BELIEFS -->
+    <section class="beliefs">
+      <div class="container">
+        <h2>What We Believe</h2>
+        <div class="beliefs__grid">
+          {beliefs.map((b) => (
+            <article class="card belief">
+              <Icon svg={b.icon} size={42} class="belief__icon" />
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <img class="banner__bg" src="/images/about-banner-tigers-nest.jpg" alt="" loading="lazy" />
+      <div class="banner__content">
+        <h2>Making every stay<br />a treasured experience.</h2>
+        <a href="/#hotels" class="btn">Our Hotels <Fragment set:html={ArrowRight} /></a>
+      </div>
+    </section>
+
+    <!-- TALK STRIP -->
+    <section class="talk">
+      <div class="container talk__inner">
+        <span class="talk__knot" aria-hidden="true" set:html={knot} />
+        <p class="talk__text">Have a hotel or hospitality project you’d like to discuss?</p>
+        <a href="/#contact" class="btn talk__btn">Let’s Talk <Fragment set:html={ArrowRight} /></a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  /* ---------- STORY ---------- */
+  .story {
+    padding: clamp(56px, 6vw, 96px) 0;
+  }
+  .story__media {
+    margin: 0 14px 14px 0;
+  }
+  .story__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+  }
+  .story__img {
+    width: 100%;
+    aspect-ratio: 338 / 287;
+    object-fit: cover;
+  }
+  .story h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 24px;
+  }
+  .story p {
+    font-size: var(--fs-body);
+    max-width: 560px;
+  }
+  .story p.story__lead {
+    font-family: var(--sans);
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--ink);
+    padding-left: 22px;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 1.5em;
+  }
+  .story .btn {
+    margin-top: 10px;
+  }
+
+  /* ---------- JOURNEY ---------- */
+  .journey {
+    padding: clamp(56px, 5vw, 80px) 0;
+    background: var(--cream-2);
+    border-block: 1px solid var(--line);
+  }
+  .journey h2,
+  .beliefs h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 40px;
+  }
+  .journey__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .journey__step {
+    position: relative;
+    text-align: center;
+    padding: 0 10px;
+  }
+  /* connecting line + arrow between steps */
+  .journey__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: calc(50% + 46px);
+    right: calc(-50% + 46px);
+    height: 1px;
+    background: var(--gold-light);
+  }
+  .journey__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 26px;
+    right: calc(-50% + 64px);
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .journey__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    background: var(--card);
+    margin-bottom: 18px;
+  }
+  .journey__step h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: 8px;
+  }
+  .journey__step p {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ---------- BELIEFS ---------- */
+  .beliefs {
+    padding: clamp(56px, 5vw, 80px) 0 clamp(64px, 6vw, 96px);
+  }
+  .beliefs__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .belief {
+    padding: 40px 26px 36px;
+  }
+  .belief :global(.belief__icon) {
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .belief h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: 12px;
+  }
+  .belief p {
+    font-size: var(--fs-small);
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0 auto;
+    max-width: 22ch;
+  }
+
+  /* ---------- BANNER ---------- */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .banner__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, rgba(10, 25, 15, 0.5), rgba(10, 25, 15, 0.15) 70%);
+  }
+  .banner__content {
+    position: relative;
+    z-index: 2;
+    padding: clamp(72px, 7vw, 112px) 24px;
+  }
+  .banner h2 {
+    color: #fff;
+    font-size: var(--fs-h2);
+    margin-bottom: 28px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ---------- TALK STRIP ---------- */
+  .talk {
+    padding: clamp(36px, 3.5vw, 52px) 0;
+    background: var(--cream);
+  }
+  .talk__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .talk__knot {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    color: var(--gold);
+  }
+  .talk__knot :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .talk__text {
+    margin: 0 auto 0 0;
+    font-family: var(--sans);
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .talk__btn {
+    flex: none;
+    white-space: nowrap;
+    padding: 14px 48px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .journey__steps {
+      grid-template-columns: repeat(6, 1fr);
+      row-gap: 32px;
+    }
+    /* 3 on the first row, 2 centred below */
+    .journey__step {
+      grid-column: span 2;
+    }
+    .journey__step:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+    .journey__step::before,
+    .journey__step::after {
+      display: none;
+    }
+    .beliefs__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .story__grid {
+      grid-template-columns: 1fr;
+    }
+    .journey__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .journey__step,
+    .journey__step:nth-child(4) {
+      grid-column: auto;
+    }
+    .journey__step:last-child {
+      grid-column: 1 / -1;
+    }
+    .talk__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .talk__text {
+      margin: 0;
+    }
+  }
+  @media (max-width: 480px) {
+    .beliefs__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

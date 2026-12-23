@@ -1,0 +1,427 @@
+---
+import {
+  ArrowRight,
+  UsersRound,
+  Network,
+  ChartColumnIncreasing,
+  Award,
+  Users,
+  Target,
+  Star,
+  Check,
+} from 'lucide-static';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { LOGO_SRC } from '../data/site';
+
+const differences = [
+  { icon: UsersRound, title: 'High Touch Engagement', text: 'We are in touch with you, always, for your personalised service.' },
+  { icon: Network, title: 'Custom Focused Management', text: 'An approach tailored to your hotel’s needs for maximum results.' },
+  { icon: ChartColumnIncreasing, title: 'Financial Optimise', text: 'Stay on your strong financial footing.' },
+  { icon: Award, title: 'Rapid Turn', text: 'We get started quickly and efficiently.' },
+  { icon: Users, title: 'Commune Together', text: 'A partnership built on trust, respect and long-term focus.' },
+  { icon: Target, title: 'Results Driven', text: 'Better rooms, greater revenue, and a stronger brand.' },
+  { icon: Star, title: 'Bhutan Knowledge', text: 'We understand the local market, workforce and tourism realities.' },
+];
+
+const steps = ['Understand', 'Assess', 'Plan', 'Implement', 'Monitor', 'Improve'];
+
+const ownerPoints = [
+  'Full Hospitality Management',
+  'Budget and Cost Optimisation',
+  'Revenue Management',
+  'Operational Excellence',
+  'Personalised Reporting',
+  'Guest Experience and Brand Reputation',
+];
+---
+<Base
+  title="Why LLH | Laughing Lama Hotels & Consultancy Services"
+  description="Why hotel owners choose Laughing Lama: real hotel experience, owner-focused management, practical systems and a clear approach to improving performance."
+>
+  <Header />
+
+  <main>
+    <PageHero
+      title="Why Laughing Lama?"
+      subtitle="True Hospitality. Our Experience. Our Distinct Goal."
+      image="/images/why-hero-dzong.jpg"
+      position="center 40%"
+    >
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/about">About</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Why LLH</span>
+      </nav>
+    </PageHero>
+
+    <!-- OWNERSHIP -->
+    <section class="ownership">
+      <div class="container ownership__grid">
+        <div class="framed ownership__media">
+          <img
+            class="ownership__img"
+            src="/images/why-dewaling-exterior.jpg"
+            alt="Hotel Dewaling, the first hotel managed by Laughing Lama"
+            loading="lazy"
+          />
+        </div>
+        <div class="ownership__text">
+          <h2>We Understand What Ownership Means.</h2>
+          <p>
+            Bhutanese owners possess the responsibility of a hotel, <br />they are not simply handing over a building.
+          </p>
+          <p>They are trusting us with their investment, their reputation <br />and their future.</p>
+        </div>
+        <blockquote class="ownership__quote">That responsibility matters to us.</blockquote>
+      </div>
+    </section>
+
+    <!-- DIFFERENT -->
+    <section class="different">
+      <div class="container">
+        <h2>What Makes Us Different</h2>
+        <div class="different__grid">
+          {differences.map((d) => (
+            <article class="card diff">
+              <Icon svg={d.icon} size={34} class="diff__icon" />
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach">
+      <div class="container approach__grid">
+        <div>
+          <h2>Our Approach</h2>
+          <p class="approach__sub">Understand. Assess. Plan. Implement. Monitor. Improve.</p>
+          <ol class="approach__steps">
+            {steps.map((s, i) => (
+              <li>
+                <span class="approach__num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="approach__label">{s}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="owners-box">
+          <h3>We Work With Owners, Not Around Them.</h3>
+          <ul>
+            {ownerPoints.map((p) => (
+              <li><Icon svg={Check} size={18} /> {p}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPERTY CTA -->
+    <section class="property">
+      <div class="container property__inner">
+        {LOGO_SRC && <img class="property__logo" src={LOGO_SRC} alt="" loading="lazy" />}
+        <p class="property__text">
+          Have a Property That Needs a Fresh Direction?<br />
+          <span>Tell us about it.</span>
+        </p>
+        <a href="/#contact" class="btn property__btn">Enquire Your Property <Fragment set:html={ArrowRight} /></a>
+        <p class="property__script script">Quietly<br />Exceptional</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  /* ---------- BREADCRUMB ---------- */
+  .crumbs {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    font-size: var(--fs-small);
+    background: rgba(8, 22, 18, 0.25);
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--gold-light);
+  }
+
+  /* ---------- OWNERSHIP ---------- */
+  .ownership {
+    padding: clamp(56px, 6vw, 96px) 0 clamp(48px, 5vw, 72px);
+  }
+  .ownership__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.35fr 0.8fr;
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+  }
+  .ownership__media {
+    margin: 0 14px 14px 0;
+  }
+  .ownership__quote {
+    margin: 0;
+    padding: 6px 0 6px 24px;
+    border-left: 2px solid var(--gold);
+    font-family: var(--sans);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    line-height: 1.35;
+    color: var(--gold-dark);
+  }
+  .ownership__img {
+    width: 100%;
+    aspect-ratio: 336 / 170;
+    object-fit: cover;
+  }
+  .ownership h2 {
+    font-size: var(--fs-h2);
+    margin: 0 0 22px;
+  }
+  .ownership p {
+    font-size: var(--fs-body);
+    margin-bottom: 0.9em;
+  }
+
+  /* ---------- DIFFERENT ---------- */
+  .different {
+    padding: clamp(48px, 5vw, 72px) 0 clamp(64px, 6vw, 96px);
+    background: var(--cream-2);
+    border-block: 1px solid var(--line);
+  }
+  .different h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 36px;
+  }
+  .approach h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 10px;
+  }
+  .different__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+  }
+  .diff {
+    padding: 30px 14px 26px;
+  }
+  .diff :global(.diff__icon) {
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .diff h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .diff p {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ---------- APPROACH ---------- */
+  .approach {
+    padding: clamp(64px, 6vw, 96px) 0;
+  }
+  .approach__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(32px, 4vw, 72px);
+    align-items: center;
+  }
+  .approach__sub {
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .approach__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .approach__steps li {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  /* line joining the numbered circles */
+  .approach__steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: calc(50% + 32px);
+    right: calc(-50% + 32px);
+    height: 1px;
+    background: var(--gold-light);
+  }
+  .approach__num {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 5px var(--cream), 0 0 0 6px var(--gold-light);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+  }
+  .approach__label {
+    font-size: var(--fs-small);
+    color: var(--ink);
+  }
+  .owners-box {
+    background: var(--green);
+    color: #e9e2d2;
+    border-radius: 6px;
+    padding: clamp(28px, 3vw, 40px) clamp(28px, 3vw, 48px);
+  }
+  .owners-box h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+  }
+  .owners-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .owners-box li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--fs-small);
+  }
+  .owners-box :global(.icon) {
+    color: var(--gold-light);
+  }
+  .owners-box :global(.icon svg) {
+    stroke-width: 3;
+  }
+
+  /* ---------- PROPERTY CTA ---------- */
+  .property {
+    background: var(--green);
+    color: #f4ecdc;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(230, 220, 200, 0.18);
+  }
+  .property__inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+  }
+  .property__logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    padding-right: clamp(20px, 2vw, 32px);
+    border-right: 1px solid rgba(230, 220, 200, 0.35);
+    box-sizing: content-box;
+  }
+  .property__text {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .property__text span {
+    color: #e6dcc8;
+  }
+  .property__btn {
+    white-space: nowrap;
+  }
+  .property__script {
+    margin: 0 0 0 auto;
+    font-size: var(--fs-quote);
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1100px) {
+    .different__grid {
+      grid-template-columns: repeat(8, 1fr);
+    }
+    /* 4 on the first row, 3 centred below */
+    .diff {
+      grid-column: span 2;
+    }
+    .diff:nth-child(5) {
+      grid-column: 2 / span 2;
+    }
+  }
+  @media (max-width: 960px) {
+    .approach__grid,
+    .ownership__grid {
+      grid-template-columns: 1fr;
+    }
+    .ownership__media {
+      max-width: 520px;
+    }
+    .property__inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+    }
+    .property__logo {
+      border: 0;
+      padding: 0;
+    }
+    .property__script {
+      margin: 0;
+      flex-basis: 100%;
+    }
+    .crumbs a {
+      padding: 10px 0;
+      margin: -10px 0;
+    }
+  }
+  @media (max-width: 720px) {
+    .ownership p br {
+      display: none;
+    }
+    .different__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .diff,
+    .diff:nth-child(5) {
+      grid-column: auto;
+    }
+    .diff:last-child {
+      grid-column: 1 / -1;
+    }
+    .approach__steps {
+      flex-wrap: wrap;
+      row-gap: 20px;
+    }
+    .approach__steps li {
+      flex: 0 0 33.33%;
+    }
+    .approach__steps li::after {
+      display: none;
+    }
+  }
+</style>

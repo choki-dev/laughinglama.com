@@ -1,0 +1,187 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Logo variant="light" />
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="footer__social">
+      <a href={site.social.facebook} aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.49 0-1.95.93-1.95 1.88V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12z"/></svg>
+      </a>
+      <a href={site.social.instagram} aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href={site.social.linkedin} aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a href={site.social.youtube} aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </a>
+    </div>
+
+    <p class="footer__script">Managing Hotels.<br />Building Experiences.</p>
+
+    <div class="footer__copy">
+      <p>© {year} Laughing Lama Hotels &amp; Consultancy Services. {site.location}</p>
+      <p class="footer__credit">Website Design &amp; Developed by <a href="https://abit.bt" target="_blank" rel="noopener">aBit Private Limited</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--green-2);
+    color: #e6dcc8;
+    padding: 56px 0 32px;
+  }
+  /* Top row: logo | menu | social icons | slogan. Below the line: copyright. */
+  .footer__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 40px clamp(20px, 2.4vw, 36px);
+  }
+  /* Thin vertical lines after the logo and after the social icons */
+  .footer__brand,
+  .footer__social {
+    justify-self: start;
+    padding: 6px clamp(18px, 2vw, 32px) 6px 0;
+    border-right: 1px solid rgba(230, 220, 200, 0.25);
+  }
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(12px, 1.4vw, 22px);
+    white-space: nowrap;
+  }
+  .footer__nav a {
+    font-size: var(--fs-small);
+    text-decoration: none;
+    color: #e6dcc8;
+  }
+  .footer__nav a:hover {
+    color: var(--gold-light);
+  }
+  .footer__social {
+    display: flex;
+    align-self: stretch; /* same line height as the logo's */
+    align-items: center;
+    gap: 18px;
+  }
+  .footer__social a {
+    display: inline-flex;
+    color: #f4ecdc;
+  }
+  .footer__social a:hover {
+    color: var(--gold-light);
+  }
+  .footer__social svg {
+    width: 17px;
+    height: 17px;
+  }
+  /* Same style as the quotes and the captions on the home page photos */
+  .footer__script {
+    margin: 0;
+    padding: 0 6px;
+    font-family: var(--serif); /* same style as the quotes */
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.5vw, 1.4rem);
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    color: #f4ecdc;
+  }
+  .footer__copy {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 28px;
+    border-top: 1px solid rgba(230, 220, 200, 0.18);
+    text-align: center;
+    font-size: var(--fs-small);
+    opacity: 0.85;
+  }
+  .footer__copy p {
+    margin: 0;
+  }
+  .footer__copy .footer__credit {
+    margin-top: 4px;
+    font-size: 0.7rem;
+  }
+  .footer__credit a {
+    text-decoration: none;
+  }
+  .footer__credit a:hover {
+    color: var(--gold-light);
+  }
+
+  /* Not enough room for one row: the menu gets its own row, still above the line */
+  @media (max-width: 1400px) {
+    .footer__inner {
+      grid-template-columns: 1fr auto auto;
+    }
+    .footer__nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  /* finger-sized links and icons */
+  @media (max-width: 960px) {
+    .footer__nav {
+      gap: 0 6px;
+    }
+    .footer__nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 6px;
+    }
+    .footer__social {
+      gap: 0;
+    }
+    .footer__social a {
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer__copy .footer__credit {
+      margin-top: 0;
+      font-size: 0.75rem;
+    }
+    .footer__credit a {
+      display: inline-block;
+      padding: 10px 0;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .footer__inner {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 20px;
+    }
+    .footer__brand,
+    .footer__social {
+      justify-self: center;
+      padding: 0;
+      border: 0;
+    }
+    .footer__nav {
+      grid-row: auto;
+    }
+    .footer__copy {
+      justify-self: stretch;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+// Banner at the top of inner pages (About Us, Why LLH).
+interface Props {
+  title: string;
+  subtitle: string;
+  image: string;
+  /** CSS object-position for the photo */
+  position?: string;
+  /** Where the text block sits */
+  align?: 'left' | 'center';
+}
+const { title, subtitle, image, position = 'center', align = 'left' } = Astro.props;
+---
+<section class:list={['page-hero', `page-hero--${align}`]}>
+  <img class="page-hero__bg" src={image} alt="" style={`object-position:${position}`} />
+  <div class="page-hero__content">
+    <h1>{title}</h1>
+    <p class="page-hero__sub" set:html={subtitle} />
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    min-height: clamp(320px, 26vw, 440px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+  }
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .page-hero--left::before {
+    background:
+      linear-gradient(90deg, rgba(8, 22, 18, 0.62), rgba(8, 22, 18, 0.4) 40%, rgba(8, 22, 18, 0) 62%),
+      linear-gradient(to top, rgba(8, 22, 18, 0.25), transparent 40%);
+  }
+  .page-hero--center::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 22, 18, 0) 30%,
+        rgba(8, 22, 18, 0.6) 44%,
+        rgba(8, 22, 18, 0.6) 74%,
+        rgba(8, 22, 18, 0.1) 90%
+      ),
+      linear-gradient(to top, rgba(8, 22, 18, 0.25), transparent 40%);
+  }
+  .page-hero__content {
+    position: relative;
+    z-index: 2;
+    padding: 64px 0;
+  }
+  .page-hero--left .page-hero__content {
+    margin-left: var(--edge);
+    max-width: 620px;
+  }
+  .page-hero--center .page-hero__content {
+    margin-left: 47vw;
+    max-width: 520px;
+  }
+  .page-hero h1 {
+    color: #fff;
+    font-size: var(--fs-h1);
+    margin-bottom: 14px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+  .page-hero__sub {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin-bottom: 30px;
+    color: #f1e9d8;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (max-width: 720px) {
+    .page-hero::before {
+      background: linear-gradient(90deg, rgba(8, 22, 18, 0.65), rgba(8, 22, 18, 0.45));
+    }
+    .page-hero .page-hero__content {
+      margin: 0 24px;
+    }
+  }
+</style>

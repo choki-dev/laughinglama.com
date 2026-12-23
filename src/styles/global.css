@@ -1,0 +1,216 @@
+:root {
+  --cream: #faf6ee;
+  --cream-2: #f4eee2;
+  --cream-3: #efe6d4;
+  --card: #fbf8f2;
+  --gold: #b3852c;
+  --gold-dark: #9a7024;
+  --gold-light: #d9b15c;
+  --green: #12382e;
+  --green-2: #0f3127;
+  --ink: #1f2624;
+  --text: #3b3a36;
+  --muted: #5f5b52;
+  --line: #e4d9c3;
+
+  /* Two fonts only, both from Google Fonts (loaded in src/layouts/Base.astro).
+     Titles & logo: EB Garamond.
+     All other text: Raleway. */
+  --serif: 'EB Garamond', Garamond, Georgia, serif;
+  --sans: 'Raleway', 'Segoe UI', Arial, sans-serif;
+  --display: var(--serif);
+  --brand: var(--serif);
+  --script: var(--sans);   /* captions & slogans use the text font */
+
+  /* Uniform type scale: every text on the site uses one of these */
+  --fs-h1: clamp(2.4rem, 3.6vw, 3.3rem);   /* page title (hero) */
+  --fs-h2: clamp(1.75rem, 2.3vw, 2.2rem);  /* all section titles */
+  --fs-sub: 1.35rem;                       /* subtitles */
+  --fs-h3: 1.2rem;                         /* card titles */
+  --fs-quote: 1.05rem;                     /* quotes & captions */
+  --fs-lead: 1rem;                         /* intro lines */
+  --fs-body: 0.92rem;                      /* all paragraphs */
+  --fs-small: 0.82rem;                     /* menus, lists, details */
+  --fs-btn: 0.85rem;                       /* buttons */
+  --fs-xs: 0.74rem;                        /* labels */
+
+  --w-text: 400;
+  --w-title: 500;
+
+  --container: 1400px;
+  /* Side margin. Every section lines up on the same left/right edge:
+     boxed sections use .container, full-width ones pad by --edge. */
+  --gutter: clamp(20px, 3.5vw, 56px);
+  --edge: max(var(--gutter), (100% - var(--container)) / 2);
+  --section-y: clamp(64px, 8vw, 120px);  /* vertical space in every section */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(179, 133, 44, 0.25);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums; /* Raleway: numbers all the same height */
+  font-weight: var(--w-text);
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: var(--w-title);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1.3em;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-family: var(--sans);
+  font-size: var(--fs-btn);
+  font-weight: 400;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #fff;
+  border-radius: 2px;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.btn svg {
+  transition: transform 0.2s;
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+}
+.btn--outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Photo with a thin gold frame offset behind it (used for key photos). */
+.framed {
+  position: relative;
+  isolation: isolate;
+}
+.framed::before {
+  content: '';
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid var(--gold-light);
+  z-index: -1;
+  pointer-events: none;
+}
+.framed > img {
+  display: block;
+  width: 100%;
+}
+
+/* Shared card used on inner pages (beliefs, differences). */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  text-align: center;
+}
+
+/* Headings */
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: var(--w-title);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+}

@@ -1,0 +1,189 @@
+---
+import { Menu, X } from 'lucide-static';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = path === '/';
+const isActive = (item: (typeof nav)[number]) =>
+  item.page ? path === item.page : isHome && item.section === 'home';
+---
+<header class="header">
+  <div class="container header__inner">
+    <Logo />
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav__link', { 'is-active': isActive(item) }]}
+          data-section={isHome ? item.section : undefined}
+          aria-current={item.page && path === item.page ? 'page' : undefined}
+        >{item.label}</a>
+      ))}
+      <a href="/#contact" class="btn nav__cta-mobile">Enquire Now</a>
+    </nav>
+    <a href="/#contact" class="btn header__cta">Enquire Now</a>
+    <button class="header__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <Icon svg={Menu} size={26} class="toggle-open" />
+      <Icon svg={X} size={26} class="toggle-close" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.header__toggle')!;
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  header.querySelectorAll('.nav a').forEach((a) =>
+    a.addEventListener('click', () => {
+      header.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // On the home page, highlight the nav link of the section in view.
+  // (Only links with data-section take part; other pages are highlighted server-side.)
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('.nav__link')];
+  const spyLinks = links.filter((l) => l.dataset.section);
+  if (spyLinks.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.classList.toggle('is-active', l.dataset.section === entry.target.id));
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    spyLinks.forEach((l) => {
+      const section = document.getElementById(l.dataset.section!);
+      if (section) observer.observe(section);
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 88px;
+  }
+  .nav {
+    display: flex;
+    gap: clamp(16px, 2vw, 28px);
+    margin-left: auto;
+  }
+  .nav__link {
+    position: relative;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 32px 0;
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .nav__link:hover::after,
+  .nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+  .header__cta {
+    margin-left: clamp(12px, 2vw, 32px);
+    padding: 11px 22px;
+    white-space: nowrap;
+    font-size: var(--fs-btn);
+  }
+  .nav__cta-mobile,
+  .header__toggle {
+    display: none;
+  }
+  .header__toggle {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 9px; /* 44px finger-sized button */
+    margin-right: -9px;
+  }
+  .header :global(.toggle-close) {
+    display: none;
+  }
+
+  /* Below this width the full menu no longer fits on one line */
+  @media (max-width: 1140px) {
+    .header__inner {
+      gap: 12px;
+      min-height: 76px;
+    }
+    .header__cta {
+      display: none;
+    }
+    .header__toggle {
+      display: inline-flex;
+    }
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 24px 24px;
+      /* on short screens (phone held sideways) the menu scrolls */
+      max-height: calc(100vh - 77px);
+      max-height: calc(100dvh - 77px);
+      overflow-y: auto;
+      display: none;
+    }
+    .header.is-open .nav {
+      display: flex;
+    }
+    .header.is-open :global(.toggle-open) {
+      display: none;
+    }
+    .header.is-open :global(.toggle-close) {
+      display: inline-flex;
+    }
+    .nav__link {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--fs-body);
+    }
+    .nav__link::after {
+      display: none;
+    }
+    .nav__link.is-active {
+      color: var(--gold);
+    }
+    .nav__cta-mobile {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-top: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,1149 @@
+---
+import {
+  ArrowRight,
+  BedDouble,
+  Users,
+  Settings,
+  House,
+  ChartNoAxesCombined,
+  CircleUserRound,
+  Star,
+  Utensils,
+  Wifi,
+  CarFront,
+  Martini,
+  Croissant,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Handshake,
+  Headset,
+  Cog,
+  RefreshCw,
+  Building2,
+  Mail,
+} from 'lucide-static';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const services = [
+  { icon: BedDouble, title: 'Hotel Management', text: 'Full operational management to improve performance and protect your investment.' },
+  { icon: Users, title: 'Consultancy', text: 'Practical guidance and expertise for better business decisions.' },
+  { icon: Settings, title: 'Pre-Opening Services', text: 'From planning to opening day, we help you get ready for success.' },
+  { icon: House, title: 'Development & Renovation', text: 'Concept to completion, with operational input at every stage.' },
+  { icon: ChartNoAxesCombined, title: 'Sales & Marketing', text: 'Bring the right customers through strategic marketing and partnerships.' },
+  { icon: CircleUserRound, title: 'Training & Development', text: 'Build stronger teams with practical, hands-on training programmes.' },
+];
+
+// Slides in the "Our Hotel" section. Add another entry to add a slide.
+const hotels = [
+  {
+    name: 'Hotel Dewaling',
+    location: 'Phuentsholing, Bhutan',
+    image: '/images/dewaling-night.jpg',
+    alt: 'Hotel Dewaling in Phuentsholing, lit up at night',
+    position: '72% center', // keep the whole building in view
+    text: 'The first hotel operating under the Laughing Lama umbrella. A <span class="nowrap">27-room</span>, 3-star hotel with a multi-cuisine restaurant, modern comforts and warm Bhutanese hospitality.',
+    href: '#hotels',
+    features: [
+      { icon: BedDouble, label: '27 Rooms' },
+      { icon: Star, label: '3-Star Hotel' },
+      { icon: Utensils, label: 'Multi-Cuisine<br />Restaurant' },
+      { icon: Wifi, label: 'Free Wi-Fi' },
+      { icon: CarFront, label: 'Ample Parking' },
+    ],
+  },
+  {
+    name: 'City Heritage Hotel',
+    location: 'Kawajangsa, Thimphu, Bhutan',
+    image: '/images/city-heritage-twin-room.jpg',
+    alt: 'Twin room at City Heritage Hotel with a timber wall and Bhutanese carvings',
+    position: '42% center',
+    text: 'Traditional Bhutanese charm with modern comfort in the heart of the city. A <span class="nowrap">17-room</span> hotel with a rooftop bar, an in-house Swiss bakery and views of the Thimphu Valley.',
+    href: 'https://www.cityheritagehotel.com/',
+    features: [
+      { icon: BedDouble, label: '17 Rooms' },
+      { icon: Martini, label: 'Rooftop Bar' },
+      { icon: Croissant, label: 'Swiss Bakery' },
+      { icon: Wifi, label: 'Wi-Fi' },
+      { icon: CarFront, label: 'Parking Area' },
+    ],
+  },
+];
+
+const ownerServices = [
+  { icon: Handshake, label: 'Management Contracts' },
+  { icon: Headset, label: 'Operational Consultancy' },
+  { icon: Cog, label: 'Pre-Opening Management' },
+  { icon: RefreshCw, label: 'Turnaround & Restructuring' },
+  { icon: Building2, label: 'Hotel Development Support' },
+];
+---
+<Base
+  title="Laughing Lama Hotels & Consultancy Services | Bhutan"
+  description="Professional hotel management, hospitality consultancy and hotel development in Bhutan. Managing Hotels. Building Experiences."
+>
+  <Header />
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <img class="hero__bg" src="/images/home-hero-tashichho-dzong.jpg" alt="Tashichho Dzong in the Thimphu valley at dusk" />
+      <div class="hero__content">
+        <h1>Managing Hotels.<br />Building Experiences.</h1>
+        <p class="hero__pillars">
+          <span>Professional Hotel Management</span>
+          <span>Hospitality Consultancy</span>
+          <span>Hotel Development</span>
+        </p>
+        <p class="hero__text">
+          From hotel concept and pre-opening to day-to-day operations and business growth, Laughing Lama Hotels
+          &amp; Consultancy Services brings hands-on hospitality experience, professional systems and a distinctly
+          Bhutanese understanding of the hotel business.
+        </p>
+        <div class="hero__actions">
+          <a href="#hotels" class="btn btn--outline">View Our Hotels <Fragment set:html={ArrowRight} /></a>
+          <a href="#services" class="btn">Explore Our Services <Fragment set:html={ArrowRight} /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <span class="eyebrow">Who We Are</span>
+          <h2>Hospitality Experience.<br />Professional Management.<br />Bhutanese Understanding.</h2>
+          <p>
+            Laughing Lama Hotels &amp; Consultancy Services is a Bhutanese hospitality company focused on hotel
+            management, hotel operations, consultancy and hospitality development.
+          </p>
+          <p>
+            We work with hotel owners who want to improve the performance, positioning and guest experience of their
+            properties — whether they are developing a new hotel, preparing to open, restructuring an existing
+            property or looking for professional management.
+          </p>
+          <a href="/about" class="btn">Read More <Fragment set:html={ArrowRight} /></a>
+        </div>
+        <div class="about__media">
+          <img src="/images/home-about-punakha-dzong.jpg" alt="Punakha Dzong surrounded by green trees and yellow flowers" loading="lazy" />
+          <figure class="quote-card">
+            <svg class="quote-card__knot" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="15" y="15" width="18" height="18" rx="4" transform="rotate(45 24 24)" />
+              <circle cx="24" cy="12" r="6" />
+              <circle cx="24" cy="36" r="6" />
+              <circle cx="12" cy="24" r="6" />
+              <circle cx="36" cy="24" r="6" />
+              <circle cx="24" cy="24" r="4" />
+            </svg>
+            <blockquote>
+              “Good hospitality begins with good people. Good operations create good experiences. Good experiences
+              create returning guests. And good management creates sustainable businesses.”
+            </blockquote>
+            <span class="quote-card__rule"></span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR HOTEL -->
+    <section class="hotel" id="hotels">
+      <div class="hotel__slider" role="region" aria-roledescription="carousel" aria-label="Our hotels">
+        <div class="hotel__track">
+          {hotels.map((h, i) => (
+            <article class="hotel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${hotels.length}: ${h.name}`}>
+              <div class="hotel__photos">
+                <img src={h.image} alt={h.alt} style={`object-position:${h.position}`} fetchpriority="low" />
+              </div>
+              <div class="hotel__body">
+                <span class="eyebrow">Our Hotel</span>
+                <h2>{h.name}</h2>
+                <p class="hotel__by">By Laughing Lama Hotels</p>
+                <p class="hotel__loc"><Icon svg={MapPin} size={15} /> {h.location}</p>
+                <p class="hotel__text" set:html={h.text} />
+                <ul class="hotel__features">
+                  {h.features.map((f) => (
+                    <li>
+                      <Icon svg={f.icon} size={26} />
+                      <span set:html={f.label} />
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={h.href}
+                  class="btn"
+                  target={h.href.startsWith('http') ? '_blank' : undefined}
+                  rel={h.href.startsWith('http') ? 'noopener' : undefined}
+                >Discover {h.name} <Fragment set:html={ArrowRight} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="hotel__controls">
+          <button type="button" data-step="-1" aria-label="Previous hotel"><Icon svg={ChevronLeft} size={20} /></button>
+          {hotels.map((h, i) => (
+            <button type="button" class="hotel__dot" data-slide={i} aria-label={`Show ${h.name}`} aria-current={i === 0 ? 'true' : undefined} />
+          ))}
+          <button type="button" data-step="1" aria-label="Next hotel"><Icon svg={ChevronRight} size={20} /></button>
+        </div>
+      </div>
+      <figure class="hotel__next">
+        <img src="/images/prayer-flags-town-view.jpg" alt="Prayer flags above a Bhutanese town in a green valley" loading="lazy" />
+        <figcaption>More properties.<br />Coming soon...</figcaption>
+      </figure>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Our Services</span>
+            <h2>Complete Hospitality Solutions</h2>
+          </div>
+          <a href="#services" class="link-more">View All Services <Fragment set:html={ArrowRight} /></a>
+        </div>
+        <div class="services__grid">
+          {services.map((s) => (
+            <article class="service">
+              <Icon svg={s.icon} size={36} class="service__icon" />
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR HOTEL OWNERS -->
+    <section class="owners" id="why">
+      <img class="owners__img" src="/images/owners-meeting.jpg" alt="Hotel owner meeting with a consultant" loading="lazy" />
+      <div class="owners__text">
+        <span class="eyebrow">For Hotel Owners</span>
+        <h2>Looking for a Professional<br />Hotel Management Partner?</h2>
+        <p>
+          You may have a good property but lack the time, systems, people or commercial expertise required to
+          maximise its potential.
+        </p>
+        <ul class="owners__list">
+          {ownerServices.map((o) => (
+            <li><Icon svg={o.icon} size={20} /> {o.label}</li>
+          ))}
+        </ul>
+        <a href="#contact" class="btn">Let’s Discuss Your Property <Fragment set:html={ArrowRight} /></a>
+      </div>
+      <figure class="owners__flags">
+        <img src="/images/tigers-nest-flowers.jpg" alt="Tiger’s Nest monastery on a cliff above red flowers" loading="lazy" />
+        <figcaption>Your property.<br />Our expertise...</figcaption>
+      </figure>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="founder" id="founder">
+      <div class="founder__inner">
+        <div class="founder__photo">
+          <img src="/images/founder-dilu-giri.jpg" alt="Dilu Giri, Founder, at a desk wearing a traditional Bhutanese gho" loading="lazy" />
+        </div>
+        <div class="founder__text">
+          <span class="eyebrow">Founder</span>
+          <h2>Dilu Giri</h2>
+          <p class="founder__role">Founder — Laughing Lama Hotels &amp; Consultancy Services</p>
+          <p>
+            With around three decades of hospitality experience, Dilu Giri has worked across hotel operations,
+            development, renovation and management, including senior leadership at the Druk Chain of Hotels under
+            Tashi Group.
+          </p>
+          <a href="#founder" class="btn">Read Full Profile <Fragment set:html={ArrowRight} /></a>
+        </div>
+        <blockquote class="founder__quote">
+          “Bhutanese hotels can combine genuine Bhutanese hospitality with <span class="nowrap">world-class</span> professional operating standards.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="cta" id="contact">
+      <img class="cta__bg" src="/images/contact-prayer-flags-hillside.jpg" alt="" loading="lazy" />
+      <div class="cta__inner">
+        <div class="cta__main">
+          <h2>Let’s Build Something Great Together</h2>
+          <p>
+            Whether you own a hotel, are planning a hospitality project or want to explore a partnership, we’d love to
+            hear from you.
+          </p>
+          <a href={`mailto:${site.email}`} class="btn">Contact Us <Fragment set:html={ArrowRight} /></a>
+        </div>
+        <ul class="cta__contact">
+          <li>
+            <Icon svg={Building2} size={22} />
+            <span>LAUGHING LAMA<br />Hotels &amp; Consultancy Services</span>
+          </li>
+          <li>
+            <Icon svg={Mail} size={20} />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <Icon svg={MapPin} size={20} />
+            <span>{site.location}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<script>
+  // "Our Hotel" slider: moves by itself every 6 seconds, pauses while the
+  // visitor points at it, and stops for good once they use it themselves.
+  const slider = document.querySelector<HTMLElement>('.hotel__slider')!;
+  const track = slider.querySelector<HTMLElement>('.hotel__track')!;
+  const dots = [...slider.querySelectorAll<HTMLButtonElement>('.hotel__dot')];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Endless loop: a copy of the last slide sits before the first one and a copy
+  // of the first sits after the last one. When a copy comes to rest we jump,
+  // unseen, to the real slide, so the slider never has to run backwards.
+  const slides = [...track.children] as HTMLElement[];
+  const count = slides.length;
+  const copy = (el: HTMLElement) => {
+    const c = el.cloneNode(true) as HTMLElement;
+    c.setAttribute('aria-hidden', 'true');
+    c.inert = true;
+    return c;
+  };
+  track.prepend(copy(slides[count - 1]));
+  track.append(copy(slides[0]));
+
+  let pos = 1; // 0 and count + 1 are the copies
+  const current = () => (pos - 1 + count) % count;
+  const place = (animate: boolean) => {
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = `translateX(${-100 * pos}%)`;
+    if (!animate) track.getBoundingClientRect(); // apply now, before any next move
+  };
+  const leaveCopy = () => {
+    if (pos === current() + 1) return;
+    pos = current() + 1;
+    place(false);
+  };
+  const update = () => {
+    // only the visible slide can be reached with the keyboard or a screen reader
+    slides.forEach((s, i) => (s.inert = i !== current()));
+    dots.forEach((d, i) => (i === current() ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+  };
+  const goTo = (i: number) => {
+    leaveCopy();
+    pos = i + 1;
+    place(!reduceMotion);
+    if (reduceMotion) leaveCopy();
+    update();
+  };
+  track.addEventListener('transitionend', (e) => {
+    if (e.target === track) leaveCopy();
+  });
+  place(false);
+  update();
+
+  let timer: number | undefined;
+  if (!reduceMotion) {
+    timer = window.setInterval(() => {
+      if (!slider.matches(':hover') && !document.hidden) goTo(current() + 1);
+    }, 6000);
+  }
+  const stop = () => window.clearInterval(timer);
+  ['pointerdown', 'focusin'].forEach((e) => slider.addEventListener(e, stop));
+
+  slider.querySelectorAll<HTMLButtonElement>('.hotel__controls button').forEach((b) =>
+    b.addEventListener('click', () => {
+      stop();
+      goTo(b.dataset.slide ? Number(b.dataset.slide) : current() + Number(b.dataset.step));
+    })
+  );
+
+  // Swipe on touch screens
+  let startX = 0;
+  let startY = 0;
+  track.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goTo(current() + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: clamp(520px, 38vw, 680px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%; /* keep the dzong and the ridge line in view */
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* darken the right side, where the text sits; the dzong stays clear on the left */
+    background:
+      linear-gradient(90deg, rgba(10, 18, 22, 0) 38%, rgba(10, 18, 22, 0.5) 58%, rgba(10, 18, 22, 0.62) 100%),
+      linear-gradient(to bottom, rgba(10, 18, 22, 0.25), transparent 35%);
+  }
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    margin-right: var(--edge);
+    max-width: 660px;
+    padding: 96px 0;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: var(--fs-h1);
+    line-height: 1.12;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+  .hero__pillars {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+  .hero__pillars span + span::before {
+    content: '|';
+    margin: 0 12px;
+    opacity: 0.7;
+  }
+  .hero__text {
+    font-size: var(--fs-body);
+    line-height: 1.85;
+    max-width: 500px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about {
+    padding: var(--section-y) 0;
+  }
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr;
+    gap: clamp(40px, 4.5vw, 72px);
+    align-items: center;
+  }
+  .about__text {
+    padding: 4px 0 8px;
+  }
+  .about h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 30px;
+  }
+  .about p {
+    font-size: var(--fs-body);
+    max-width: 580px;
+  }
+  .about .btn {
+    margin-top: 14px;
+  }
+  .about__media {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    min-height: clamp(340px, 27vw, 400px); /* grows if the quote needs more room */
+  }
+  .about__media > img {
+    width: 100%;
+    height: 0;
+    min-height: 100%; /* match the quote card's height */
+    object-fit: cover;
+    object-position: center; /* tower above, flowers below */
+  }
+  .quote-card {
+    margin: 0;
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 26px;
+    text-align: center;
+  }
+  .quote-card__knot {
+    width: 40px;
+    height: 40px;
+    color: var(--gold);
+    margin-bottom: 26px;
+  }
+  .quote-card blockquote {
+    margin: 0;
+    font-family: var(--serif); /* same style as the founder quote */
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.5vw, 1.4rem);
+    line-height: 1.5;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .quote-card__rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 26px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services {
+    padding: clamp(48px, 5vw, 72px) 0;
+    /* Bhutanese cloud pattern, recoloured to the site's cream & gold */
+    /* The cream layer on top softens the pattern: raise 0.5 for lighter, lower it for stronger */
+    background:
+      linear-gradient(rgba(253, 251, 247, 0.5), rgba(253, 251, 247, 0.5)),
+      var(--cream-2) url('/images/services-cloud-tile.jpg') center top / 440px auto repeat;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+  }
+  .section-head h2 {
+    font-size: var(--fs-h2);
+  }
+  .link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-small);
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .link-more :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .service {
+    text-align: center;
+    padding: 30px 12px 28px;
+    background: rgba(253, 251, 247, 0.92);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(60, 45, 20, 0.05), 0 4px 14px rgba(60, 45, 20, 0.05);
+  }
+  .service :global(.service__icon) {
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .service h3 {
+    font-size: 1.06rem;
+    margin-bottom: 14px;
+  }
+  /* one-line titles where there is room (as in the design) */
+  @media (min-width: 1280px) {
+    .service h3 {
+      white-space: nowrap;
+    }
+  }
+  .service p {
+    font-size: var(--fs-small);
+    line-height: 1.7;
+    color: var(--text);
+    margin: 0 auto;
+    max-width: 22ch;
+  }
+
+  /* ---------- HOTEL ---------- */
+  .hotel {
+    --hotel-gap: clamp(24px, 3vw, 48px);
+    display: grid;
+    grid-template-columns: 3.25fr 1fr;
+    column-gap: var(--hotel-gap);
+    min-height: 640px; /* full width: the photos reach both screen edges */
+    background: var(--green);
+    color: #e9e2d2;
+  }
+  /* Only this part slides; the "More properties" panel stays still. */
+  .hotel__slider {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    overflow: hidden;
+    overflow: clip;
+    clip-path: inset(0 2px 0 0); /* hides a hairline of the next photo at fractional widths */
+  }
+  .hotel__track {
+    display: flex;
+    min-width: 0;
+    touch-action: pan-y pinch-zoom;
+    transition: transform 0.7s ease-in-out;
+  }
+  .hotel__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1.6fr 1.65fr;
+    column-gap: var(--hotel-gap);
+  }
+  .hotel__controls {
+    position: absolute;
+    right: 0;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+  }
+  .hotel__controls button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #f4ecdc;
+    cursor: pointer;
+  }
+  .hotel__controls button:hover {
+    color: var(--gold-light);
+  }
+  .hotel__controls .hotel__dot {
+    width: 24px;
+  }
+  .hotel__dot::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+  }
+  .hotel__dot[aria-current]::before {
+    background: var(--gold-light);
+  }
+  /* The photo fills the full height of its slide. */
+  .hotel__photos {
+    position: relative;
+  }
+  .hotel__photos img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hotel__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 44px 6px 76px 0;
+  }
+  .hotel .eyebrow {
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .hotel h2 {
+    color: #fff;
+    font-size: var(--fs-h2);
+  }
+  .hotel__by {
+    font-family: var(--serif);
+    font-weight: var(--w-title);
+    color: #fff;
+    font-size: var(--fs-sub);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .hotel__loc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-small);
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hotel__loc :global(.icon) {
+    color: var(--gold-light);
+  }
+  .hotel__text {
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    max-width: 480px;
+    margin-bottom: 0;
+  }
+  .founder__quote .nowrap,
+  .hotel__text :global(.nowrap) {
+    white-space: nowrap;
+  }
+  .hotel__features {
+    width: 100%;
+    max-width: 560px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 28px;
+    display: flex;
+  }
+  .hotel__features li {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: var(--fs-xs);
+    line-height: 1.35;
+    padding: 0 8px;
+    white-space: nowrap;
+    border-right: 1px solid rgba(233, 226, 210, 0.22);
+    color: #fff;
+  }
+  .hotel__features li:first-child {
+    padding-left: 0;
+  }
+  .hotel__features li:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .hotel__features :global(.icon) {
+    color: var(--gold-light);
+  }
+  .hotel__next {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+  }
+  .hotel__next img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* fade the bottom of the photo into the green */
+  .hotel__next::after,
+  .owners__flags::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 0 0;
+    background: linear-gradient(to bottom, rgba(18, 56, 46, 0), rgba(18, 56, 46, 0.92) 70%);
+  }
+  .hotel__next figcaption,
+  .owners__flags figcaption {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 9%;
+    text-align: center;
+    color: #f4ecdc;
+    font-family: var(--serif); /* same style as the quotes */
+    font-style: italic;
+    font-size: clamp(1.25rem, 1.5vw, 1.4rem);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* ---------- OWNERS ---------- */
+  /* A little wider than the other boxed sections: up to 1520px instead of 1400px. */
+  .owners {
+    --owners-edge: max(clamp(20px, 1.8vw, 28px), (100% - 1520px) / 2);
+    --gap: clamp(24px, 3vw, 48px);
+    --side: calc((100% - var(--gap)) / 3.6); /* width of the right photo: smaller number = wider */
+    display: grid;
+    grid-template-columns: calc((100% - var(--side) - 2 * var(--gap)) * 0.465) minmax(0, 1fr) var(--side);
+    grid-template-rows: minmax(460px, auto);
+    column-gap: var(--gap);
+    background: var(--cream);
+    padding: var(--section-y) var(--owners-edge);
+  }
+  .owners__img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 38% center; /* keep the hands and laptop in view */
+  }
+  .owners__text {
+    align-self: center;
+  }
+  .owners h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 18px;
+  }
+  .owners__text p {
+    font-size: var(--fs-body);
+    max-width: 480px;
+    margin-bottom: 26px;
+  }
+  .owners__list {
+    list-style: none;
+    margin: 0 0 34px;
+    padding: 0;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    column-gap: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .owners__list li {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--ink);
+  }
+  .owners__list :global(.icon) {
+    color: var(--gold);
+  }
+  .owners__flags {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    align-self: stretch;
+  }
+  .owners__flags img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- FOUNDER ---------- */
+  .founder {
+    position: relative;
+    overflow: hidden;
+    background: #f0e6d9; /* the paper colour of the mountain drawing */
+  }
+  /* Mountain drawing standing on the bottom edge, under the quote */
+  .founder::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    width: min(56vw, 900px); /* size of the mountains */
+    aspect-ratio: 1400 / 310;
+    background: url('/images/founder-mountains.webp') center / contain no-repeat;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .founder__inner {
+    position: relative;
+    z-index: 1; /* text stays above the mountains */
+    display: grid;
+    grid-template-columns: clamp(230px, 21vw, 300px) minmax(0, 1fr) clamp(290px, 45vw - 140px, 520px);
+    gap: 0 clamp(40px, 4.5vw, 72px);
+    align-items: center;
+    padding: var(--section-y) var(--edge);
+  }
+  .founder__photo > img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 15%; /* keep the face in view */
+  }
+  .founder h2 {
+    font-size: var(--fs-h2);
+    margin-bottom: 8px;
+  }
+  .founder__text .founder__role {
+    font-size: var(--fs-small);
+    color: var(--gold-dark);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(179, 133, 44, 0.3);
+  }
+  .founder__text p {
+    font-size: var(--fs-body);
+    max-width: 520px;
+  }
+  .founder__quote {
+    margin: 0;
+    padding: 28px 0 28px clamp(32px, 4vw, 64px);
+    border-left: 1px solid var(--gold);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+    line-height: 1.5;
+    text-indent: -0.42em; /* hang the opening quote mark */
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    position: relative;
+    color: #f4ecdc;
+    overflow: hidden;
+  }
+  .cta__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%; /* mountains above, flag field below */
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* dark overlay: raise the numbers for darker, lower them to show more photo */
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7) 32%, rgba(0, 0, 0, 0.72));
+  }
+  .cta__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 600px) 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: clamp(64px, 7vw, 104px) var(--edge);
+    min-height: 136px;
+  }
+  .cta__main {
+    grid-column: 2;
+    text-align: center;
+  }
+  .cta h2 {
+    color: #fff;
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+    margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  .cta p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #fff;
+    max-width: 560px;
+    margin: 0 auto 30px;
+  }
+  .cta__contact {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 3vw;
+    white-space: nowrap;
+    display: grid;
+    gap: 20px;
+    font-size: 0.95rem;
+    color: #fff;
+  }
+  .cta__contact li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cta__contact :global(.icon) {
+    color: var(--gold-light);
+  }
+  .cta__contact a {
+    text-decoration: none;
+  }
+  .cta__contact a:hover {
+    color: var(--gold-light);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  /* Tablet: text on top, photo and quote side by side below it */
+  @media (max-width: 1100px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+    .about p {
+      max-width: 720px;
+    }
+  }
+  @media (max-width: 960px) {
+    /* finger-sized links and buttons */
+    .link-more,
+    .cta__contact a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .cta__contact {
+      gap: 10px;
+    }
+    .hotel__controls button,
+    .hotel__controls .hotel__dot {
+      width: 44px;
+      height: 44px;
+    }
+    .services__grid {
+      margin-inline: 0;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .hotel {
+      grid-template-columns: 1fr;
+    }
+    .hotel__slide {
+      grid-template-columns: 1fr 1.2fr;
+    }
+    .hotel__body {
+      padding-right: var(--gutter);
+    }
+    .hotel__controls {
+      right: var(--gutter);
+    }
+    .hotel__features li {
+      padding: 0 6px;
+    }
+    .hotel__next {
+      display: none;
+    }
+    .owners {
+      grid-template-columns: 1fr 1.2fr;
+    }
+    .owners__flags {
+      display: none;
+    }
+    .founder__inner {
+      grid-template-columns: clamp(230px, 34vw, 300px) minmax(0, 1fr);
+      row-gap: 32px;
+    }
+    .founder__inner {
+      padding-bottom: calc(22vw + 20px); /* room for the mountains */
+    }
+    .founder::after {
+      width: 100%;
+    }
+    .founder__quote {
+      grid-column: 1 / -1;
+      padding: 28px 0 0 0.42em;
+      border-left: 0;
+      border-top: 1px solid var(--gold);
+    }
+    .cta__inner {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .cta__main {
+      grid-column: 1;
+    }
+    .cta__contact {
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero::before {
+      background: linear-gradient(90deg, rgba(8, 22, 18, 0.65), rgba(8, 22, 18, 0.45));
+    }
+    .hero__content {
+      margin: 0 24px;
+    }
+    .hero__pillars {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero__pillars span + span::before {
+      display: none;
+    }
+    .about__grid,
+    .about__media {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .about__media {
+      gap: 12px;
+      min-height: 0;
+    }
+    .about__media > img {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hotel,
+    .owners {
+      grid-template-columns: 1fr;
+      padding: 0 24px 32px;
+    }
+    .hotel {
+      min-height: 0;
+      padding: 0 0 32px;
+    }
+    .hotel__slide {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+    .hotel__body {
+      justify-content: flex-start;
+      padding: 36px 24px 20px;
+    }
+    .hotel__slider {
+      clip-path: none;
+    }
+    .hotel__controls {
+      position: static;
+      justify-content: center;
+    }
+    .hotel__photos img {
+      position: static;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .hotel__features {
+      flex-wrap: wrap;
+      row-gap: 18px;
+    }
+    .hotel__features li {
+      flex: 0 0 33.33%;
+      padding: 0 4px;
+    }
+    .owners {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      padding: var(--section-y) var(--owners-edge);
+    }
+    .owners__img {
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+    .owners__text {
+      padding: 32px 0 0;
+    }
+    .founder__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .founder__photo > img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

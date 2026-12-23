@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+
+# local only
+.env
+.env.*
+*.log
+_unused-mockup-images/
